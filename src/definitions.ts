@@ -14,6 +14,11 @@ export interface AppboxoPlugin {
    */
   setAuthCode(options: { appId: string; authCode: string }): Promise<void>;
   /**
+   * PKCE values of an open miniapp. They are set before `onAuth` is called.
+   * Both are null when the miniapp is not open or PKCE is not enabled.
+   */
+  getCodeChallenge(options: { appId: string }): Promise<MiniappCodeChallenge>;
+  /**
    * get AuthTokens from hostapp backend and send it to miniapp
    */
   setAuthTokens(options: { appId: string; tokens: { [key: string]: string } }): Promise<void>;
@@ -191,6 +196,11 @@ export interface LifecycleEvent {
    */
   lifecycle: string;
   error?: string;
+}
+
+export interface MiniappCodeChallenge {
+  codeChallenge: string | null;
+  codeChallengeMethod: string | null;
 }
 
 export interface MiniappListResult {

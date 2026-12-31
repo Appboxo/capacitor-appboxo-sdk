@@ -1,5 +1,5 @@
 /* eslint-disable no-undef */
-import { Boxo } from 'capacitor-boxo-sdk';
+import { Boxo } from '@appboxo/capacitor-boxo-sdk';
 
 const clientId = '';
 const authCode = '';

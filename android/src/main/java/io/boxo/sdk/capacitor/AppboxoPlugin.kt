@@ -20,6 +20,7 @@ import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.getcapacitor.PluginMethod
 import com.getcapacitor.annotation.CapacitorPlugin
+import org.json.JSONObject
 
 @CapacitorPlugin(name = "Appboxo")
 class AppboxoPlugin : Plugin(), Miniapp.LifecycleListener,
@@ -146,6 +147,19 @@ class AppboxoPlugin : Plugin(), Miniapp.LifecycleListener,
         val authCode = call.getString("authCode")!!
         Boxo.getMiniapp(appId)
             .setAuthCode(authCode)
+    }
+
+    @PluginMethod
+    fun getCodeChallenge(call: PluginCall) {
+        val appId = call.getString("appId")!!
+        handler?.post {
+            val miniapp = Boxo.getExistingMiniapp(appId)
+            val result = JSObject()
+            // JSObject drops keys with a null value, so pass an explicit JSON null
+            result.put("codeChallenge", miniapp?.codeChallenge ?: JSONObject.NULL)
+            result.put("codeChallengeMethod", miniapp?.codeChallengeMethod ?: JSONObject.NULL)
+            call.resolve(result)
+        }
     }
 
     @PluginMethod
