@@ -9,6 +9,37 @@ npm install @appboxo/capacitor-boxo-sdk
 npx cap sync
 ```
 
+## iOS setup
+
+- Minimum iOS version: 15.0. Set **Minimum Deployments** of your app target to 15.0 or higher, then run `npx cap sync ios`.
+- The plugin is distributed only through Swift Package Manager. CocoaPods is not supported.
+- The plugin brings `BoxoSDK` 1.36.2 and `Lottie` with it. Do not add them to your app separately.
+
+For a new iOS project run:
+
+```bash
+npx cap add ios --packagemanager SPM
+```
+
+If your iOS project uses CocoaPods, move it to Swift Package Manager with the [Capacitor migration guide](https://capacitorjs.com/docs/ios/spm). All other Capacitor plugins in the app have to support Swift Package Manager too.
+
+## PKCE
+
+If PKCE is enabled for your host app, get the code challenge in `onAuth` and use it when you request the auth code:
+
+```typescript
+Boxo.addListener('miniapp_lifecycle', async ({ appId, lifecycle }) => {
+  if (lifecycle === 'onAuth') {
+    const { codeChallenge, codeChallengeMethod } = await Boxo.getCodeChallenge({ appId });
+    // getAuthCode is your own backend call
+    const authCode = await getAuthCode(codeChallenge, codeChallengeMethod);
+    Boxo.setAuthCode({ appId, authCode });
+  }
+});
+```
+
+Both values are null when the miniapp is not open or PKCE is not enabled.
+
 ## API
 
 <docgen-index>
@@ -16,6 +47,7 @@ npx cap sync
 * [`setConfig(...)`](#setconfig)
 * [`openMiniapp(...)`](#openminiapp)
 * [`setAuthCode(...)`](#setauthcode)
+* [`getCodeChallenge(...)`](#getcodechallenge)
 * [`setAuthTokens(...)`](#setauthtokens)
 * [`closeMiniapp(...)`](#closeminiapp)
 * [`sendCustomEvent(...)`](#sendcustomevent)
@@ -74,6 +106,24 @@ get AuthCode from hostapp backend and send it to miniapp
 | Param         | Type                                              |
 | ------------- | ------------------------------------------------- |
 | **`options`** | <code>{ appId: string; authCode: string; }</code> |
+
+--------------------
+
+
+### getCodeChallenge(...)
+
+```typescript
+getCodeChallenge(options: { appId: string; }) => Promise<MiniappCodeChallenge>
+```
+
+PKCE values of an open miniapp. They are set before `onAuth` is called.
+Both are null when the miniapp is not open or PKCE is not enabled.
+
+| Param         | Type                            |
+| ------------- | ------------------------------- |
+| **`options`** | <code>{ appId: string; }</code> |
+
+**Returns:** <code>Promise&lt;<a href="#miniappcodechallenge">MiniappCodeChallenge</a>&gt;</code>
 
 --------------------
 
@@ -275,6 +325,14 @@ logout() => Promise<void>
 | **`primaryColor`**   | <code>string</code> |
 | **`secondaryColor`** | <code>string</code> |
 | **`tertiaryColor`**  | <code>string</code> |
+
+
+#### MiniappCodeChallenge
+
+| Prop                      | Type                        |
+| ------------------------- | --------------------------- |
+| **`codeChallenge`**       | <code>string \| null</code> |
+| **`codeChallengeMethod`** | <code>string \| null</code> |
 
 
 #### CustomEvent

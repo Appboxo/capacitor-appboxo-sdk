@@ -1,4 +1,10 @@
 # Changelog
+## [0.16.0]
+- bump native sdk versions (android 1.62.0, ios 1.36.2)
+- **breaking:** ios now uses Swift Package Manager instead of CocoaPods
+- minimum iOS version is now 15.0
+- add getCodeChallenge method to support PKCE in miniapp login
+
 ## [0.15.0]
 - bump native sdk versions (android 1.45.1, ios 1.29.0)
 

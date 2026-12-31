@@ -8,5 +8,5 @@ project(':capacitor-camera').projectDir = new File('../node_modules/@capacitor/c
 include ':capacitor-splash-screen'
 project(':capacitor-splash-screen').projectDir = new File('../node_modules/@capacitor/splash-screen/android')
 
-include ':capacitor-boxo-sdk'
-project(':capacitor-boxo-sdk').projectDir = new File('../../android')
+include ':appboxo-capacitor-boxo-sdk'
+project(':appboxo-capacitor-boxo-sdk').projectDir = new File('../../android')

@@ -16,7 +16,7 @@
     "@capacitor/core": "^7.0.0",
     "@capacitor/camera": "^7.0.0",
     "@capacitor/splash-screen": "^7.0.0",
-    "capacitor-boxo-sdk": "file:..",
+    "@appboxo/capacitor-boxo-sdk": "file:..",
     "@capacitor/ios": "^7.0.0",
     "@capacitor/android": "^7.0.0"
   },

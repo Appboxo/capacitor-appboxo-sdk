@@ -19,6 +19,7 @@ public class AppboxoPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "setConfig", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "openMiniapp", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setAuthCode", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getCodeChallenge", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setAuthTokens", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "closeMiniapp", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "sendCustomEvent", returnType: CAPPluginReturnPromise),
@@ -161,6 +162,18 @@ public class AppboxoPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
     
+    @objc func getCodeChallenge(_ call: CAPPluginCall) {
+        let appId = call.getString("appId") ?? ""
+
+        DispatchQueue.main.async {
+            let miniapp = Boxo.shared.getExistingMiniapp(appId: appId)
+            call.resolve([
+                "codeChallenge": miniapp?.codeChallenge ?? NSNull(),
+                "codeChallengeMethod": miniapp?.codeChallengeMethod ?? NSNull()
+            ])
+        }
+    }
+
     @objc func setAuthTokens(_ call: CAPPluginCall) {
         let appId = call.getString("appId") ?? ""
         let tokens = call.getObject("tokens")?.toMap() ?? [:]
